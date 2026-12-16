@@ -15,6 +15,9 @@ O projeto tem como finalidade registrar o aprendizado em lógica de programaçã
 - `Módulo 7 - Listas Python - Métodos e Usos/` - listas, índices, operações, ordenação e métodos.
 - `Módulo 8 - Estrutura de Repetição/` - laços `for`, `range()`, `for` sobre listas e textos, condições dentro do laço e `enumerate()`.
 - `Módulo 9 - While e Criando um Loop Infinito/` - estrutura `while`, repetição controlada por condição, cadastro com entrada do usuário e cuidados para evitar loops infinitos.
+- `Módulo 10 - Uma lista muito util e imutavel/` - tuplas e suas características de imutabilidade.
+- `Módulo 11 - Dicionários em Python/` - armazenamento e consulta de dados em pares de chave e valor.
+- `Módulo 12 - Iterables/` - iteráveis como listas, strings, tuplas, dicionários, `range` e `set`.
 
 ## Tecnologias
 
