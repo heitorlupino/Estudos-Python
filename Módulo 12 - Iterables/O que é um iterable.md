@@ -39,3 +39,94 @@ for produto in vendas:
 Ao percorrer o dicionário, `produto` recebe cada chave. Com essa chave, acessamos o valor associado em `vendas`.
 
 Em resumo, ao encontrar o termo **iterable** no Python, pense em algo cujos elementos podem ser percorridos — como uma lista de itens — para fazer uma ação com cada um deles.
+
+## `range`: um iterável de números
+
+`range` cria uma sequência de números inteiros que pode ser percorrida com `for`. Ela é útil quando precisamos repetir uma ação um número determinado de vezes ou percorrer índices.
+
+As formas mais usadas são:
+
+```python
+range(fim)                 # começa em 0
+range(inicio, fim)         # começa em inicio
+range(inicio, fim, passo)  # avança de passo em passo
+```
+
+O valor de `fim` **não entra** na sequência. Por exemplo:
+
+```python
+for numero in range(1, 5):
+    print(numero)
+```
+
+Esse loop imprime `1`, `2`, `3` e `4`. Já `range(0, 1000, 10)` percorre os números de 0 a 990, avançando de 10 em 10.
+
+## Exemplos e formas recomendadas
+
+### Repetir uma ação um número de vezes
+
+Se não precisamos do número do loop, podemos usar `_` para indicar que ele não será usado:
+
+```python
+for _ in range(3):
+    print("Olá!")
+```
+
+### Percorrer uma lista
+
+Quando só precisamos dos valores, a forma mais simples é iterar diretamente pela lista:
+
+```python
+produtos = ["arroz", "feijão", "macarrão"]
+
+for produto in produtos:
+    print(produto)
+```
+
+Isso costuma ser mais claro do que usar `range(len(produtos))` e buscar cada item pelo índice.
+
+### Usar o índice junto com o valor
+
+Quando precisamos do número da posição, `enumerate` é mais legível do que criar um `range` e acessar a lista manualmente:
+
+```python
+produtos = ["arroz", "feijão", "macarrão"]
+
+for indice, produto in enumerate(produtos):
+    print(f"{indice}: {produto}")
+```
+
+Por padrão, os índices começam em 0. Para começar em 1, use `enumerate(produtos, start=1)`.
+
+### Percorrer duas listas relacionadas
+
+No exemplo de produtos e estoque da aula, as listas são paralelas. `zip` associa os elementos correspondentes sem precisar controlar índices:
+
+```python
+produtos = ["arroz", "feijão", "macarrão"]
+estoque = [50, 100, 20]
+
+for produto, quantidade in zip(produtos, estoque):
+    print(f"{produto}: {quantidade} unidades em estoque")
+```
+
+Se precisarmos especificamente dos índices, `range` funciona; use `len` para não fixar manualmente o tamanho da lista:
+
+```python
+for indice in range(len(produtos)):
+    print(f"{produtos[indice]}: {estoque[indice]} unidades em estoque")
+```
+
+### Selecionar uma faixa de posições
+
+No exemplo da aula, os funcionários da classe B ocupam as posições de índice 3 até 17. O fim de `range` é exclusivo, então `range(3, 18)` percorre exatamente esses índices. Como as listas são paralelas, podemos expressar essa seleção com fatias e `zip`:
+
+```python
+funcionarios_classe_b = funcionarios[3:18]
+vendas_classe_b = vendas[3:18]
+
+for funcionario, quantidade in zip(funcionarios_classe_b, vendas_classe_b):
+    print(f"{funcionario}: fez {quantidade} vendas")
+```
+
+Em geral, prefira percorrer valores diretamente, use `enumerate` quando também precisar do índice e `zip` para combinar listas correspondentes. Use `range` diretamente quando o objetivo for gerar números ou quando realmente precisar trabalhar com índices.
