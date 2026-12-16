@@ -130,3 +130,44 @@ for funcionario, quantidade in zip(funcionarios_classe_b, vendas_classe_b):
 ```
 
 Em geral, prefira percorrer valores diretamente, use `enumerate` quando também precisar do índice e `zip` para combinar listas correspondentes. Use `range` diretamente quando o objetivo for gerar números ou quando realmente precisar trabalhar com índices.
+
+## `set`: um iterável de valores únicos
+
+Um `set` (conjunto) guarda valores sem duplicatas e não mantém uma ordem fixa. É útil, por exemplo, para descobrir quantos clientes diferentes aparecem em uma lista de registros.
+
+```python
+produtos = {"arroz", "feijao", "macarrao", "atum", "azeite"}
+
+for produto in produtos:
+    print(produto)
+```
+
+Assim como as outras estruturas deste módulo, um `set` pode ser percorrido com `for`. Como não tem ordem fixa, não conte com os elementos sendo exibidos na mesma ordem em todas as execuções.
+
+### Remover duplicatas e contar valores únicos
+
+Ao converter uma lista em `set`, os valores repetidos são eliminados:
+
+```python
+ids_clientes = ["cliente-01", "cliente-02", "cliente-01", "cliente-03"]
+ids_unicos = set(ids_clientes)
+
+print(ids_unicos)
+print(f"Temos {len(ids_unicos)} clientes")
+```
+
+O resultado contém três clientes únicos. Se o objetivo for apenas contar valores distintos, também podemos escrever diretamente:
+
+```python
+quantidade_clientes = len(set(ids_clientes))
+print(f"Temos {quantidade_clientes} clientes")
+```
+
+Evite transformar o `set` de volta em lista se só precisa da contagem. Se precisar da lista de valores únicos, `list(set(ids_clientes))` funciona, mas a ordem não será preservada.
+
+Se for necessário remover duplicatas **mantendo a ordem original**, use `dict.fromkeys`:
+
+```python
+ids_unicos_em_ordem = list(dict.fromkeys(ids_clientes))
+print(ids_unicos_em_ordem)
+```
