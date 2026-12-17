@@ -30,6 +30,90 @@ saudacao()
 
 Nesse exemplo, `saudacao` contém uma única ação e é executada quando aparece o comando `saudacao()`.
 
+## Parâmetros e argumentos
+
+As funções podem receber informações externas. Na definição da função, essas informações são declaradas como **parâmetros**:
+
+```python
+def cadastrar_produto(produto):
+    produto = produto.casefold()
+    return produto
+```
+
+Aqui, `produto` é o parâmetro da função. É uma variável que representa o dado recebido pela função.
+
+Quando chamamos a função, o valor que passamos dentro dos parênteses é chamado de **argumento**:
+
+```python
+produto_cadastrado = cadastrar_produto("Arroz")
+print(produto_cadastrado)  # arroz
+```
+
+Nesse exemplo:
+
+- `produto` é o parâmetro, declarado em `def cadastrar_produto(produto):`;
+- `"Arroz"` é o argumento, enviado na chamada `cadastrar_produto("Arroz")`;
+- a função recebe `"Arroz"` e executa o processamento com esse valor.
+
+Em resumo:
+
+- **parâmetro** é o nome do dado recebido pela função;
+- **argumento** é o valor efetivamente enviado ao chamar a função.
+
+Uma função pode receber vários parâmetros, separados por vírgulas:
+
+```python
+def calcular_venda(produto, quantidade):
+    print(f"Produto: {produto}")
+    print(f"Quantidade vendida: {quantidade}")
+
+calcular_venda("arroz", 10)
+```
+
+Os argumentos são associados aos parâmetros na ordem em que aparecem. No exemplo, `"arroz"` corresponde a `produto` e `10` corresponde a `quantidade`.
+
+## Identificando bebidas alcoólicas
+
+No exemplo de classificação dos produtos, usamos uma função com um parâmetro para verificar se um código de produto corresponde a uma bebida alcoólica:
+
+```python
+produtos = [
+    "beb46275", "TFA23962", "TFA64715", "TFA69555",
+    "TFA56743", "BSA45510", "BEB21365", "CAR75448"
+]
+
+def ehalcoolico(bebida):
+    bebida = bebida.upper()
+    if "BEB" in bebida:
+        return True
+    else:
+        return False
+
+for produto in produtos:
+    if ehalcoolico(produto):
+        print(
+            "Enviar {} produto para setor de bebidas alcoolicas".format(produto)
+        )
+```
+
+O conteúdo da função é executado da seguinte forma:
+
+1. `bebida` é o parâmetro que recebe o código do produto.
+2. `upper()` transforma o código em letras maiúsculas.
+3. `if "BEB" in bebida` verifica se o texto contém `"BEB"`.
+4. `return True` devolve verdadeiro quando o produto é identificado como alcoólico.
+5. `return False` devolve falso nos demais casos.
+6. No loop, `ehalcoolico(produto)` envia o item atual da lista como argumento.
+
+Quando o argumento é `"beb46275"` ou `"BEB21365"`, a função:
+
+- transforma o texto em `"BEB46275"` ou `"BEB21365"`;
+- encontra `"BEB"` no conteúdo;
+- devolve `True`;
+- faz o `if` externo do loop executar a mensagem de envio.
+
+Esse exemplo mostra como uma função pode encapsular uma regra de decisão e fornecer um resultado que será usado por outra parte do programa.
+
 ## Funções que executam uma ação
 
 Uma função pode receber dados digitados pelo usuário, processar esses dados e mostrar o resultado na tela.
@@ -189,6 +273,11 @@ print(resultado)  # None
 - Funções são criadas com `def`.
 - O código da função fica indentado abaixo da definição.
 - Para executar a função, escrevemos seu nome seguido de parênteses.
+- Um parâmetro é declarado na definição da função e representa o dado que ela receberá.
+- Um argumento é o valor enviado durante a chamada da função.
+- Uma função pode receber vários parâmetros.
+- Parâmetros posicionais são associados aos argumentos na ordem em que aparecem.
+- Uma função pode receber o valor de cada item de uma lista e processá-lo dentro de um loop.
 - `print()` apenas mostra o resultado na tela.
 - `return` devolve o resultado para o ponto em que a função foi chamada.
 - O valor devolvido por `return` pode ser guardado em uma variável.
