@@ -18,6 +18,7 @@ O projeto tem como finalidade registrar o aprendizado em lógica de programaçã
 - `Módulo 10 - Uma lista muito util e imutavel/` - tuplas e suas características de imutabilidade.
 - `Módulo 11 - Dicionários em Python/` - armazenamento e consulta de dados em pares de chave e valor.
 - `Módulo 12 - Iterables/` - iteráveis como listas, strings, tuplas, dicionários, `range` e `set`.
+- `Módulo 13 - Funções em Python/` - criação de funções, reutilização de código e retorno de valores com `return`.
 
 ## Tecnologias
 
