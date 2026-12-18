@@ -72,6 +72,87 @@ calcular_venda("arroz", 10)
 
 Os argumentos são associados aos parâmetros na ordem em que aparecem. No exemplo, `"arroz"` corresponde a `produto` e `10` corresponde a `quantidade`.
 
+## Mais de um parâmetro e formas de passar argumentos
+
+Uma função pode receber dois ou mais parâmetros para realizar uma classificação ou processamento com base em diferentes informações:
+
+```python
+def eh_da_categoria(produto, cod_categoria):
+    produto = produto.upper()
+    if cod_categoria in produto:
+        return True
+    else:
+        return False
+```
+
+Existem duas formas principais de enviar os argumentos em uma chamada:
+
+### Argumentos posicionais
+
+Os valores são associados aos parâmetros pela posição:
+
+```python
+eh_da_categoria("BEB21365", "BEB")
+```
+
+Nesse caso:
+
+- `"BEB21365"` é associado ao parâmetro `produto`;
+- `"BEB"` é associado ao parâmetro `cod_categoria`.
+
+### Argumentos por nome
+
+Os valores são associados explicitamente pelo nome dos parâmetros:
+
+```python
+eh_da_categoria(produto="BEB21365", cod_categoria="BEB")
+```
+
+Os argumentos por nome tornam a chamada mais clara e permitem enviar os parâmetros em outra ordem:
+
+```python
+eh_da_categoria(cod_categoria="BSA", produto="BSA45510")
+```
+
+Podemos usar os dois formatos em um mesmo programa. Por exemplo, podemos posicionar o produto atual em uma lista e usar o código da categoria como argumento nomeado:
+
+```python
+produtos = ["BSA45510", "BEB21365", "BSA62419"]
+
+for produto in produtos:
+    if eh_da_categoria(produto, cod_categoria="BEB"):
+        print("Enviar {} para bebidas alcoólicas".format(produto))
+    elif eh_da_categoria(produto=produto, cod_categoria="BSA"):
+        print("Enviar {} para bebidas não alcoólicas".format(produto))
+```
+
+As funções devem ser definidas antes de serem usadas. É uma boa prática deixar todas as definições no início do código e separar os blocos com uma ou duas linhas em branco.
+
+## Separador de argumentos em `print()`
+
+Quando `print()` recebe vários valores, eles são separados por um espaço por padrão. Podemos usar o parâmetro `sep` para mudar esse separador:
+
+```python
+qtde_produtos = len(produtos)
+
+print(
+    "Quantidade total de produtos:",
+    qtde_produtos,
+    "texto2",
+    "texto3",
+    sep="\n"
+)
+```
+
+O resultado será mostrado em linhas diferentes:
+
+```text
+Quantidade total de produtos:
+3
+texto2
+texto3
+```
+
 ## Identificando bebidas alcoólicas
 
 No exemplo de classificação dos produtos, usamos uma função com um parâmetro para verificar se um código de produto corresponde a uma bebida alcoólica:
@@ -277,6 +358,9 @@ print(resultado)  # None
 - Um argumento é o valor enviado durante a chamada da função.
 - Uma função pode receber vários parâmetros.
 - Parâmetros posicionais são associados aos argumentos na ordem em que aparecem.
+- Argumentos por nome são associados pelo nome do parâmetro e podem aparecer em qualquer ordem.
+- Uma função deve ser definida antes de ser chamada.
+- O parâmetro `sep` de `print()` define o texto colocado entre os valores impressos.
 - Uma função pode receber o valor de cada item de uma lista e processá-lo dentro de um loop.
 - `print()` apenas mostra o resultado na tela.
 - `return` devolve o resultado para o ponto em que a função foi chamada.
