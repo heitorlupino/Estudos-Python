@@ -128,6 +128,63 @@ for produto in produtos:
 
 As funções devem ser definidas antes de serem usadas. É uma boa prática deixar todas as definições no início do código e separar os blocos com uma ou duas linhas em branco.
 
+## Exemplos de tipos de parâmetros
+
+Funções e métodos de Python podem exigir diferentes tipos de argumentos:
+
+| Operação | Argumentos |
+|---|---|
+| `cod_produto.upper()` | Não possui parâmetros |
+| `vendas_ano.extend(vendas_novdez)` | Recebe uma lista obrigatória por posição |
+| `vendas_ano.sort(reverse=True)` | Recebe parâmetros por nome, como `reverse` |
+| `eh_da_categoria(bebida, cod_categoria)` | Recebe dois parâmetros posicionais obrigatórios |
+
+O método `upper()` não recebe argumentos porque transforma o próprio texto:
+
+```python
+cod_produto = "beb12304"
+print(cod_produto.upper())  # BEB12304
+```
+
+O método `extend()` recebe obrigatoriamente uma lista, tupla ou outro iterável com os itens que serão adicionados ao final da lista atual:
+
+```python
+vendas_ano = [100, 200, 50, 90, 240, 300, 55, 10, 789, 60]
+vendas_novdez = [500, 1555]
+
+vendas_ano.extend(vendas_novdez)
+print(vendas_ano)
+```
+
+O resultado será:
+
+```python
+[100, 200, 50, 90, 240, 300, 55, 10, 789, 60, 500, 1555]
+```
+
+O método `sort()` organiza os elementos da lista. Quando usamos `reverse=True`, a ordenação é feita do maior para o menor:
+
+```python
+vendas_ano.sort(reverse=True)
+print(vendas_ano)
+```
+
+O resultado será:
+
+```python
+[1555, 789, 500, 300, 240, 200, 100, 90, 60, 55, 50, 10]
+```
+
+Uma função criada pelo programador pode exigir parâmetros próprios. No exemplo abaixo, os dois parâmetros são obrigatórios e são normalmente enviados por posição:
+
+```python
+def eh_da_categoria(bebida, cod_categoria):
+    bebida = bebida.upper()
+    return cod_categoria in bebida
+```
+
+A quantidade e o formato dos argumentos dependem da definição de cada função ou método. Sempre devemos consultar quais parâmetros são obrigatórios, opcionais ou aceitos por nome.
+
 ## Separador de argumentos em `print()`
 
 Quando `print()` recebe vários valores, eles são separados por um espaço por padrão. Podemos usar o parâmetro `sep` para mudar esse separador:
@@ -361,6 +418,10 @@ print(resultado)  # None
 - Argumentos por nome são associados pelo nome do parâmetro e podem aparecer em qualquer ordem.
 - Uma função deve ser definida antes de ser chamada.
 - O parâmetro `sep` de `print()` define o texto colocado entre os valores impressos.
+- Métodos como `upper()` podem não exigir argumentos.
+- Métodos como `extend()` podem exigir um iterável obrigatório.
+- Parâmetros keyword-only, como `reverse=True` em `sort()`, devem ser enviados pelo nome.
+- Funções próprias podem exigir dois ou mais parâmetros posicionais obrigatórios.
 - Uma função pode receber o valor de cada item de uma lista e processá-lo dentro de um loop.
 - `print()` apenas mostra o resultado na tela.
 - `return` devolve o resultado para o ponto em que a função foi chamada.
