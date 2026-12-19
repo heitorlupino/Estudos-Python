@@ -449,6 +449,95 @@ print(cod_produtos)
 
 No exemplo acima, a função modifica os itens da lista recebida e também devolve essa mesma lista com `return`. Como a lista é atualizada dentro da função, o valor pode ser exibido tanto pela própria lista quanto pela chamada da função.
 
+## Mais sobre o `return`
+
+O `return` pode devolver praticamente qualquer tipo de objeto: números, textos, valores booleanos, listas, tuplas, dicionários e outros objetos.
+
+### Retornando números
+
+```python
+def minha_soma(num1, num2, num3):
+    return num1 + num2 + num3
+
+resultado = minha_soma(10, 20, 30)
+print(resultado)  # 60
+```
+
+### Retornando textos
+
+```python
+def padronizar_texto(texto):
+    texto = texto.casefold()
+    texto = texto.replace("  ", " ")
+    texto = texto.strip()
+    return texto
+
+print(padronizar_texto("  PRODUTO  "))
+# produto
+```
+
+### Retornando valores booleanos
+
+```python
+def bateu_meta(vendas, meta):
+    if vendas >= meta:
+        return True
+    else:
+        return False
+
+print(bateu_meta(850, 800))  # True
+print(bateu_meta(750, 800))  # False
+```
+
+### Retornando uma lista
+
+Uma função pode criar ou modificar uma estrutura de dados e devolvê-la com `return`:
+
+```python
+def filtrar_lista_texto(lista, pedaco_texto):
+    lista_filtrada = []
+    for item in lista:
+        if pedaco_texto in item:
+            lista_filtrada.append(item)
+    return lista_filtrada
+
+lista_textos = [
+    "lira@gmail.com",
+    "zezinho@hotmail.com",
+    "joao@gmail.com",
+    "alon@gmail.com"
+]
+
+lista = filtrar_lista_texto(lista_textos, "gmail")
+print(lista)
+```
+
+O resultado será:
+
+```python
+["lira@gmail.com", "joao@gmail.com", "alon@gmail.com"]
+```
+
+Quando o trecho `pedaco_texto in item` for verdadeiro, o texto completo é acrescentado à `lista_filtrada`. Ao final, `return` devolve a nova lista.
+
+## Quando o `return` é executado
+
+Quando `return` é executado, ele devolve o valor indicado e encerra imediatamente a função. Isso ocorre mesmo que o `return` esteja dentro de um loop:
+
+```python
+def encontrar(lista, valor):
+    for item in lista:
+        if item == valor:
+            return item
+    return None
+```
+
+No exemplo acima:
+
+- quando o valor é encontrado, `return item` termina a função naquele instante;
+- os itens posteriores da lista não são percorridos;
+- se o valor não for encontrado, o loop termina e `return None` é executado.
+
 ## Forma geral de uma função
 
 Uma função pode ser organizada nesta sequência:
@@ -501,3 +590,7 @@ print(resultado)  # None
 - Argumentos padrão podem ser substituídos informando outro valor na chamada.
 - `sort(reverse=False)` é o comportamento padrão de `sort()`: a lista é ordenada em ordem crescente.
 - `sort(reverse=True)` altera o comportamento padrão e ordena em ordem decrescente.
+- `return` pode devolver números, textos, booleanos, listas, tuplas, dicionários e outros objetos.
+- Uma função pode criar uma nova lista durante um loop e devolvê-la ao final com `return`.
+- Quando `return` é executado, a função termina imediatamente, inclusive quando está dentro de um loop.
+- `return None` pode indicar explicitamente que não houve resultado.
