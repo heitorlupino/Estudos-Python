@@ -383,6 +383,72 @@ print(produtos)
 
 Neste exemplo, a função é chamada três vezes, e o resultado de cada chamada é colocado em uma lista.
 
+## Valores padrão para argumentos
+
+Um parâmetro pode ter um **valor padrão** definido na própria criação da função. Nesse caso, o argumento é opcional: quando ele não é enviado na chamada, Python usa o valor padrão.
+
+A estrutura é:
+
+```python
+def nome_da_funcao(argumento=valor_padrao):
+    # processamento
+    return resultado
+```
+
+Por exemplo, o método `sort()` de uma lista possui o argumento opcional `reverse`, cujo padrão é `False`. Assim, a lista é ordenada em ordem crescente sem a necessidade de informar esse argumento:
+
+```python
+produtos = ["apple tv", "mac", "iphone x", "iPad"]
+
+produtos.sort()
+print(produtos)
+```
+
+Para ordenar em ordem decrescente, basta alterar o valor do argumento `reverse`:
+
+```python
+produtos.sort(reverse=True)
+print(produtos)
+```
+
+Uma função criada pelo programador também pode definir valores padrão:
+
+```python
+def padronizar_codigos(lista_codigos, padrao="m"):
+    for i, item in enumerate(lista_codigos):
+        item = item.replace("  ", " ")
+        item = item.strip()
+        if padrao == "m":
+            item = item.casefold()
+        elif padrao == "M":
+            item = item.upper()
+        lista_codigos[i] = item
+    return lista_codigos
+```
+
+Nesse exemplo:
+
+- `lista_codigos` é obrigatório;
+- `padrao` é opcional e recebe `"m"` como valor padrão;
+- `"m"` padroniza os códigos para letras minúsculas;
+- `"M"` padroniza os códigos para letras maiúsculas.
+
+Podemos usar o valor padrão ou informar outro valor:
+
+```python
+cod_produtos = [" ABC12 ", "abc34", "AbC37"]
+
+padronizar_codigos(cod_produtos)
+print(cod_produtos)
+# ["abc12", "abc34", "abc37"]
+
+padronizar_codigos(cod_produtos, padrao="M")
+print(cod_produtos)
+# ["ABC12", "ABC34", "ABC37"]
+```
+
+No exemplo acima, a função modifica os itens da lista recebida e também devolve essa mesma lista com `return`. Como a lista é atualizada dentro da função, o valor pode ser exibido tanto pela própria lista quanto pela chamada da função.
+
 ## Forma geral de uma função
 
 Uma função pode ser organizada nesta sequência:
@@ -429,3 +495,9 @@ print(resultado)  # None
 - `casefold()` transforma o texto em letras minúsculas.
 - `strip()` remove espaços no início e no final do texto.
 - Funções podem ser reutilizadas dentro de loops e integradas a listas, como parte de um programa maior.
+- Um parâmetro pode receber um valor padrão na definição da função.
+- Argumentos com valor padrão são opcionais na chamada da função.
+- Quando o argumento não é informado, Python utiliza o valor padrão configurado.
+- Argumentos padrão podem ser substituídos informando outro valor na chamada.
+- `sort(reverse=False)` é o comportamento padrão de `sort()`: a lista é ordenada em ordem crescente.
+- `sort(reverse=True)` altera o comportamento padrão e ordena em ordem decrescente.
