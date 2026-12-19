@@ -538,6 +538,93 @@ No exemplo acima:
 - os itens posteriores da lista não são percorridos;
 - se o valor não for encontrado, o loop termina e `return None` é executado.
 
+## Retornando mais de uma informação
+
+Uma função pode devolver vários valores ao mesmo tempo. Quando usamos vários valores separados por vírgulas após `return`, Python os reúne em uma tupla:
+
+```python
+def operacoes_basicas(num1, num2):
+    soma = num1 + num2
+    diferenca = num1 - num2
+    multiplicacao = num1 * num2
+    divisao = num1 / num2
+    return soma, diferenca, multiplicacao, divisao
+```
+
+A chamada da função devolve uma tupla:
+
+```python
+resultado = operacoes_basicas(10, 2)
+print(resultado)
+# (12, 8, 20, 5.0)
+```
+
+Também podemos distribuir os valores da tupla em variáveis diferentes. Esse processo é chamado de desempacotamento:
+
+```python
+soma, diferenca, multiplicacao, divisao = operacoes_basicas(10, 2)
+
+print(soma)          # 12
+print(diferenca)     # 8
+print(multiplicacao) # 20
+print(divisao)       # 5.0
+```
+
+Na atribuição acima, cada variável recebe o valor correspondente à posição do resultado:
+
+1. `soma` recebe o primeiro valor;
+2. `diferenca` recebe o segundo valor;
+3. `multiplicacao` recebe o terceiro valor;
+4. `divisao` recebe o quarto valor.
+
+É importante informar uma quantidade de variáveis compatível com a quantidade de valores retornados.
+
+### Exemplo: separação de dados para treino e teste
+
+Em ciência de dados e inteligência artificial, listas de dados geralmente são divididas em um conjunto de treino e outro de teste. Uma função pode receber duas listas e o percentual destinado aos dados de teste:
+
+```python
+def separar_listas(lista_valores, lista_atributos, fator=0.1):
+    qtde_valores = len(lista_valores)
+
+    if qtde_valores != len(lista_atributos):
+        print("Lista de valores e lista de atributos têm tamanhos diferentes")
+        return
+
+    indice = int(qtde_valores - qtde_valores * fator)
+
+    lista_valores_treino = lista_valores[:indice]
+    lista_valores_teste = lista_valores[indice:]
+    lista_atributos_treino = lista_atributos[:indice]
+    lista_atributos_teste = lista_atributos[indice:]
+
+    return (
+        lista_valores_treino,
+        lista_atributos_treino,
+        lista_valores_teste,
+        lista_atributos_teste
+    )
+```
+
+Os valores podem ser armazenados separadamente ao chamar a função:
+
+```python
+y_treino, x_treino, y_teste, x_teste = separar_listas(
+    precos_imoveis,
+    tamanho_imoveis
+)
+```
+
+Nesse exemplo:
+
+- `y_treino` contém os preços usados no treinamento;
+- `x_treino` contém os tamanhos usados no treinamento;
+- `y_teste` contém os preços usados no teste;
+- `x_teste` contém os tamanhos usados no teste;
+- `fator=0.1` indica que 10% dos dados serão reservados para teste.
+
+Os elementos são separados pelo índice calculado. Os primeiros elementos formam os dados de treino, e os elementos finais formam os dados de teste.
+
 ## Forma geral de uma função
 
 Uma função pode ser organizada nesta sequência:
@@ -594,3 +681,8 @@ print(resultado)  # None
 - Uma função pode criar uma nova lista durante um loop e devolvê-la ao final com `return`.
 - Quando `return` é executado, a função termina imediatamente, inclusive quando está dentro de um loop.
 - `return None` pode indicar explicitamente que não houve resultado.
+- Uma função pode retornar vários valores separados por vírgulas.
+- Vários valores retornados por uma função formam uma tupla.
+- O desempacotamento distribui os valores retornados em variáveis diferentes.
+- O número de variáveis deve ser compatível com o número de valores da tupla.
+- Retornos múltiplos podem ser usados para separar dados em conjuntos de treino e teste.
