@@ -625,6 +625,140 @@ Nesse exemplo:
 
 Os elementos são separados pelo índice calculado. Os primeiros elementos formam os dados de treino, e os elementos finais formam os dados de teste.
 
+## Exercícios práticos com funções
+
+Os arquivos de exercícios aplicam os conceitos vistos no módulo em situações de negócio. Os exemplos abaixo mostram a estrutura geral da solução, sem reproduzir todas as grandes bases de dados usadas nos notebooks.
+
+### Cálculo da carga tributária
+
+O exercício recebe o preço de venda, o custo e o lucro de um produto. Como o preço menos o custo não corresponde ao lucro indicado, o imposto é calculado pela diferença entre esses valores:
+
+```python
+def carga_tributaria(preco, custo, lucro):
+    imposto = preco - custo - lucro
+    carga = imposto / preco
+    return carga
+
+preco = 1500
+custo = 400
+lucro = 800
+
+print("A carga tributária foi de {:.1%}".format(
+    carga_tributaria(preco, custo, lucro)
+))
+```
+
+Nesse caso:
+
+- `preco - custo - lucro` identifica o valor referente ao imposto;
+- dividir o imposto pelo preço calcula a carga tributária em forma decimal;
+- a formatação `{:.1%}` apresenta o resultado como porcentagem com uma casa decimal.
+
+### Cálculo do percentual de Stockout
+
+O percentual de Stockout considera somente vendas concluídas e vendas perdidas por falta de estoque. Cancelamentos por outros motivos não entram no cálculo:
+
+```python
+def calculo_stockout(dicionario_vendas):
+    numerador = 0
+    denominador = 0
+
+    for venda in dicionario_vendas:
+        valor, status, motivo = dicionario_vendas[venda]
+
+        if status == "Concluído":
+            denominador += valor
+        elif status == "Cancelado" and motivo == "Estoque em Falta":
+            denominador += valor
+            numerador += valor
+
+    return numerador / denominador
+```
+
+A fórmula aplicada é:
+
+```text
+Stockout = valor perdido por falta de estoque
+           / (valor vendido + valor perdido por falta de estoque)
+```
+
+Cada venda pode ser armazenada em uma tupla contendo:
+
+1. o valor da venda;
+2. o status, como `"Concluído"` ou `"Cancelado"`;
+3. o motivo do cancelamento, que pode ser `"Estoque em Falta"` ou outro motivo.
+
+### Identificação de clientes inadimplentes
+
+Uma função pode receber uma lista de clientes e retornar os CPFs dos inadimplentes. Neste exercício, o cliente é considerado inadimplente quando o valor devido é maior que R$ 1.000 e a dívida existe há mais de 20 dias:
+
+```python
+def clientes_inadimplentes(lista_devedores):
+    lista_inadimplentes = []
+
+    for cliente in lista_devedores:
+        cpf, valor, dias = cliente
+        if valor > 1000 and dias > 20:
+            lista_inadimplentes.append(cpf)
+
+    return lista_inadimplentes
+```
+
+As informações de cada cliente são recebidas em uma tupla:
+
+```python
+(cpf, valor_devido, quantidade_de_dias)
+```
+
+O desempacotamento separa esses dados em três variáveis dentro do loop. Somente clientes que atendem às duas condições são acrescentados à lista devolvida pela função.
+
+### Percentual e lista de vendedores que bateram a meta
+
+Uma função pode analisar um dicionário de vendedores e vendas e retornar dois resultados:
+
+```python
+def calculo_meta(meta, vendas):
+    bateram_meta = []
+
+    for vendedor in vendas:
+        if vendas[vendedor] >= meta:
+            bateram_meta.append(vendedor)
+
+    percentual = len(bateram_meta) / len(vendas)
+    return percentual, bateram_meta
+```
+
+Exemplo de uso:
+
+```python
+meta = 10000
+vendas = {
+    "João": 15000,
+    "Julia": 27000,
+    "Marcus": 9900,
+    "Maria": 3750,
+    "Ana": 10300,
+    "Alon": 7870,
+}
+
+percentual, vendedores = calculo_meta(meta, vendas)
+print("{:.1%}".format(percentual))
+print(vendedores)
+```
+
+Os resultados são recebidos por desempacotamento:
+
+```python
+percentual, vendedores = calculo_meta(meta, vendas)
+```
+
+Nesse exercício:
+
+- `percentual` representa a fração da equipe que atingiu a meta;
+- `vendedores` é uma lista com os nomes dos vendedores que atingiram ou ultrapassaram a meta;
+- `>=` inclui um vendedor que vendeu exatamente o valor da meta;
+- a quantidade de elementos da lista é usada para calcular o percentual sobre o total de vendedores.
+
 ## Forma geral de uma função
 
 Uma função pode ser organizada nesta sequência:
@@ -645,6 +779,106 @@ def mostrar_mensagem():
 
 resultado = mostrar_mensagem()
 print(resultado)  # None
+```
+
+## Docstrings e Annotations
+
+As **Docstrings** e **Annotations** são recursos usados principalmente para organizar e documentar funções. Elas ajudam outras pessoas a entender o código e também facilitam o uso de uma função criada semanas, meses ou anos antes.
+
+Uma **Docstring** descreve:
+
+- o que a função faz;
+- quais argumentos ela recebe;
+- o significado de cada argumento;
+- o que ela retorna.
+
+Uma **Annotation** informa os tipos esperados dos argumentos e o tipo do valor retornado pela função.
+
+### Estrutura de uma Docstring
+
+Uma Docstring pode ser escrita logo após a definição da função, entre três aspas simples ou três aspas duplas:
+
+```python
+def minha_funcao(arg1, arg2):
+    """O que a função faz.
+
+    Parameters:
+        arg1 (int): o que é o argumento 1
+        arg2 (str): o que é o argumento 2
+
+    Returns:
+        resultado (str): o que a função retorna como resposta
+    """
+
+    # código da função
+    ...
+```
+
+Exemplo de Docstring em uma função que soma três números inteiros:
+
+```python
+def minha_soma(num1, num2, num3):
+    """Faz a soma de três números inteiros e devolve um inteiro como resposta.
+
+    Parameters:
+        num1 (int): primeiro número a ser somado
+        num2 (int): segundo número a ser somado
+        num3 (int): terceiro número a ser somado
+
+    Returns:
+        soma (int): valor da soma dos três números fornecidos
+    """
+
+    return num1 + num2 + num3
+```
+
+Nesse exemplo:
+
+- `Parameters` apresenta cada argumento recebido pela função;
+- o tipo entre parênteses indica a natureza esperada de cada argumento;
+- `Returns` descreve o resultado devolvido pela função;
+- a descrição facilita o entendimento e a manutenção do código.
+
+### Estrutura de uma Annotation
+
+As Annotations são colocadas junto aos parâmetros e ao valor de retorno da definição da função:
+
+```python
+def minha_funcao(arg1: tipo_do_argumento,
+                 arg2: outro_tipo) -> tipo_do_retorno:
+    # código da função
+    ...
+```
+
+Exemplo com três números inteiros:
+
+```python
+def minha_soma(num1: int, num2: int, num3: int) -> int:
+    return num1 + num2 + num3
+```
+
+Nesse código:
+
+- `num1: int`, `num2: int` e `num3: int` indicam que os argumentos devem ser inteiros;
+- `-> int` indica que a função retorna um inteiro;
+- as Annotations documentam os tipos, mas não alteram automaticamente o comportamento da função em tempo de execução.
+
+Docstrings e Annotations podem ser usadas juntas para fornecer uma documentação completa da função:
+
+```python
+def minha_soma(num1: int, num2: int, num3: int) -> int:
+    """Faz a soma de três números inteiros.
+
+    Parameters:
+        num1 (int): primeiro número a ser somado
+        num2 (int): segundo número a ser somado
+        num3 (int): terceiro número a ser somado
+
+    Returns:
+        int: soma dos três números
+    """
+
+    return num1 + num2 + num3
 ```
 
 ## Resumo do módulo
@@ -686,3 +920,17 @@ print(resultado)  # None
 - O desempacotamento distribui os valores retornados em variáveis diferentes.
 - O número de variáveis deve ser compatível com o número de valores da tupla.
 - Retornos múltiplos podem ser usados para separar dados em conjuntos de treino e teste.
+- Em exercícios práticos, funções podem calcular indicadores de negócio a partir de listas e dicionários.
+- Para calcular uma carga tributária, o imposto pode ser obtido pela diferença entre preço, custo e lucro.
+- O percentual de Stockout considera o valor vendido e o valor perdido apenas por falta de estoque.
+- Funções podem percorrer tuplas e dicionários, desempacotar seus dados e criar novas listas com os resultados.
+- Clientes podem ser filtrados por mais de uma condição, como valor devido acima de R$ 1.000 e dívida com mais de 20 dias.
+- Uma função pode retornar a lista de vendedores que atingiram a meta e o percentual da equipe que atingiu esse objetivo.
+- A comparação `>=` permite incluir quem vendeu exatamente o valor da meta.
+- Docstrings e Annotations ajudam a documentar e organizar funções.
+- Uma Docstring descreve o objetivo da função, seus argumentos e seu retorno.
+- `Parameters` descreve os argumentos recebidos pela função.
+- `Returns` descreve o valor devolvido pela função.
+- Annotations indicam os tipos dos argumentos e do retorno.
+- Em `def minha_soma(num1: int, num2: int, num3: int) -> int`, os argumentos e o retorno são indicados como inteiros.
+- Annotations são documentação de tipos e não convertem nem validam automaticamente os valores recebidos pela função.
